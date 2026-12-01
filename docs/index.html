@@ -128,8 +128,19 @@
       display: flex; align-items: center; justify-content: center;
       font-size: calc(11px * var(--scale)); font-weight: 800; color: #fff; letter-spacing: -.5px;
     }
-    h1 { margin: 0; font-size: calc(16px * var(--scale)); font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    h1 { margin: 0; font-size: calc(16px * var(--scale)); font-weight: 700; color: var(--text); line-height: 1.2; word-break: keep-all; }
     .head-right { display: flex; align-items: center; gap: 8px; flex: none; }
+    @media (max-width: 380px) {
+      .head { gap: 6px; }
+      .brand { gap: 6px; }
+      .head-right { gap: 6px; }
+      .pill { padding: 4px 7px; }
+      .switch-wrap { gap: 4px; }
+    }
+    /* 아주 좁은 폭(320px대)에서는 알약의 글자를 숨기고 점만 남긴다 */
+    @media (max-width: 340px) {
+      .pill .pl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    }
     .pill { font-size: calc(11px * var(--scale)); padding: 4px 9px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
     .pill.live { background: var(--live-bg); color: var(--live-text); }
     .pill.off { background: var(--seg-track); color: var(--sub); }
@@ -251,7 +262,7 @@
         <h1>여행 환율 계산기</h1>
       </div>
       <div class="head-right">
-        <span class="pill live" id="netPill">● 실시간</span>
+        <span class="pill live" id="netPill">● <span class="pl">실시간</span></span>
         <label class="switch-wrap">큰 글씨
           <span class="switch">
             <input type="checkbox" id="seniorToggle">
@@ -681,7 +692,7 @@
 
     /* ---------- 온라인/오프라인 표시 ---------- */
     function renderNet() {
-      netPill.textContent = navigator.onLine ? '● 실시간' : '● 오프라인';
+      netPill.innerHTML = '● <span class="pl">' + (navigator.onLine ? '실시간' : '오프라인') + '</span>';
       netPill.className = 'pill ' + (navigator.onLine ? 'live' : 'off');
     }
     window.addEventListener('online', () => { renderNet(); clearStatus(); maybeAutoRefresh(); });
