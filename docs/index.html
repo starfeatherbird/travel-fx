@@ -162,8 +162,9 @@
     /* ---------- 결과 히어로 카드 ---------- */
     .hero { background: var(--hero-grad); border-radius: 20px; padding: 22px 20px 18px; color: #fff; box-shadow: var(--hero-shadow); }
     .hero-label { font-size: calc(14px * var(--scale)); color: #BCD3EE; font-weight: 600; }
-    .hero-value { font-size: calc(42px * var(--scale)); font-weight: 800; letter-spacing: -1px; line-height: 1.25; margin-top: 4px; word-break: break-all; }
-    .hero-unit { font-size: calc(24px * var(--scale)); font-weight: 700; letter-spacing: 0; }
+    .hero-value { font-size: calc(42px * var(--scale) * var(--hf, 1)); font-weight: 800; letter-spacing: -1px; line-height: 1.25; margin-top: 4px; }
+    .hero-num { white-space: nowrap; }
+    .hero-unit { font-size: calc(24px * var(--scale) * var(--hf, 1)); font-weight: 700; letter-spacing: 0; }
     .hero-sub { font-size: calc(13px * var(--scale)); color: #A9C7EA; margin-top: 4px; }
     .hero-actions { display: flex; gap: 8px; margin-top: 16px; }
     .hero-actions button {
@@ -201,7 +202,7 @@
     }
     .amount-input input {
       flex: 1; min-width: 0; border: none; background: transparent; padding: 0;
-      font-size: calc(26px * var(--scale)); font-weight: 800; color: var(--text); font-family: inherit;
+      font-size: calc(26px * var(--scale) * var(--af, 1)); font-weight: 800; color: var(--text); font-family: inherit;
     }
     .amount-input input:focus { outline: none; }
     .amount-input .code { font-size: calc(15px * var(--scale)); color: var(--muted); font-weight: 600; flex: none; }
@@ -502,13 +503,37 @@
       }
       if (isFwd()) {
         heroLabel.textContent = `${c.flag} ${amt.toLocaleString()} ${c.name}는`;
-        heroValue.innerHTML = `${fmtNumber(amt * r * (1 + feeAdj), d)} <span class="hero-unit">원</span>`;
+        heroValue.innerHTML = `<span class="hero-num">${fmtNumber(amt * r * (1 + feeAdj), d)}</span> <span class="hero-unit">원</span>`;
       } else {
         heroLabel.textContent = `🇰🇷 ${amt.toLocaleString()} 원은`;
-        heroValue.innerHTML = `${fmtNumber(amt / r / (1 + feeAdj), d)} <span class="hero-unit">${c.name}</span>`;
+        heroValue.innerHTML = `<span class="hero-num">${fmtNumber(amt / r / (1 + feeAdj), d)}</span> <span class="hero-unit">${c.name}</span>`;
       }
       heroSub.textContent = rateInfo + (t ? ` · ${relTime(t)}` : '') + feeInfo;
+      fitHero(); fitAmount();
     }
+
+    /* 자릿수가 많으면 한 줄에 들어갈 때까지 글자 크기를 단계적으로 줄임 */
+    function fitHero() {
+      heroValue.style.removeProperty('--hf');
+      const num = heroValue.querySelector('.hero-num');
+      if (!num) return;
+      heroValue.style.whiteSpace = 'nowrap';
+      let f = 1;
+      while (heroValue.scrollWidth > heroValue.clientWidth + 0.5 && f > 0.4) {
+        f = Math.round((f - 0.05) * 100) / 100;
+        heroValue.style.setProperty('--hf', f);
+      }
+      heroValue.style.whiteSpace = '';
+    }
+    function fitAmount() {
+      amount.style.removeProperty('--af');
+      let f = 1;
+      while (amount.scrollWidth > amount.clientWidth + 0.5 && f > 0.4) {
+        f = Math.round((f - 0.05) * 100) / 100;
+        amount.style.setProperty('--af', f);
+      }
+    }
+    window.addEventListener('resize', () => { fitHero(); fitAmount(); });
 
     /* ---------- 화면 갱신 ---------- */
     function updateUI() {
