@@ -110,6 +110,7 @@
     }
     body {
       margin: 0;
+      word-break: keep-all; overflow-wrap: anywhere;
       padding: calc(20px + var(--safe-top)) calc(20px + var(--safe-right)) calc(20px + var(--safe-bottom)) calc(20px + var(--safe-left));
       background-color: var(--bg); color: var(--text);
       font-size: calc(16px * var(--scale));
@@ -214,7 +215,8 @@
 
     /* ---------- 환율 추이 카드 ---------- */
     .trend-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-    #fetchBtn { padding: 7px 12px; border-radius: 10px; border: none; background: var(--accent); color: #fff; font-size: calc(12px * var(--scale)); font-weight: 700; white-space: nowrap; }
+    #fetchBtn { padding: 7px 12px; border-radius: 10px; border: none; background: var(--accent); color: #fff; font-size: calc(12px * var(--scale)); font-weight: 700; white-space: nowrap; position: relative; }
+    #fetchBtn::after { content: ""; position: absolute; inset: -5px -4px; }
     #fetchBtn:disabled { opacity: .6; cursor: default; }
     .trend-summary { font-size: calc(15px * var(--scale)); font-weight: 800; color: var(--text); }
     .trend-pct { font-size: calc(12px * var(--scale)); font-weight: 700; }
