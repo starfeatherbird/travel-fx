@@ -1,6 +1,6 @@
 // sw.js — PWA 캐시 자동 갱신 버전
 // 앱 파일을 바꿀 때마다 CACHE_VERSION을 올리면 기기에서 자동으로 새 버전을 받습니다.
-const CACHE_VERSION = 'v8';
+const CACHE_VERSION = 'v10';
 const CACHE_NAME = `fx-calc-cache-${CACHE_VERSION}`;
 
 const CORE_ASSETS = [
@@ -43,10 +43,15 @@ self.addEventListener('fetch', (event) => {
     event.respondWith((async () => {
       const cached = await caches.match(event.request);
       const fetchPromise = fetch(event.request).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
-        return res;
+        if (res.ok) {
+          const copy = res.clone();
+          event.waitUntil(caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(() => {}));
+          return res;
+        }
+        return cached || res;
       }).catch(() => cached);
+      // 캐시가 있어도 재검증이 끝날 때까지 이벤트를 살려 둔다
+      event.waitUntil(fetchPromise.catch(() => {}));
       return cached || fetchPromise;
     })());
     return;

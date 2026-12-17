@@ -22,10 +22,10 @@
   },
   "homepage": "https://github.com/starfeatherbird/travel-fx#readme",
   "dependencies": {
-    "@capacitor/android": "^8.4.3",
-    "@capacitor/core": "^8.4.3"
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "^8.4.3"
+    "@capacitor/cli": "^8.7.1"
   }
 }
