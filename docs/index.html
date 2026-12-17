@@ -37,7 +37,7 @@
       --stale: #8a5a00;
 
       /* 라이트 토큰 */
-      --bg: #F6F8FB;
+      --bg: #F3F2EE;
       --card: #fff;
       --card-border: #E4EAF3;
       --text: #1A2433;
@@ -747,8 +747,8 @@
     /* ---------- 기타 입력 이벤트 ---------- */
     decimals.addEventListener('change', () => { renderDetailsSummary(); calc(); });
     fee.addEventListener('input', () => {
-      // 쉼표는 소수점으로, 숫자·마침표·맨 앞 '-' 외 문자는 걸러내고 소수점은 하나만 남김
-      let clean = fee.value.replace(/,/g, '.').replace(/[^\d.\-]/g, '').replace(/(?!^)-/g, '');
+      // 금액 칸과 같은 규칙: 쉼표는 천 단위 구분이라 지우고 소수점은 마침표만. 숫자·마침표·맨 앞 '-' 외 문자는 걸러내고 소수점은 하나만 남김
+      let clean = fee.value.replace(/,/g, '').replace(/[^\d.\-]/g, '').replace(/(?!^)-/g, '');
       const dot = clean.indexOf('.');
       if (dot !== -1) clean = clean.slice(0, dot + 1) + clean.slice(dot + 1).replace(/\./g, '');
       if (clean !== fee.value) fee.value = clean;
